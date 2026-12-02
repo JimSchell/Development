@@ -12,21 +12,23 @@ function App() {
     name: "Emergence",
     artist: "Sleep Token",
     album: "Even In Arcadia",
-    id: "track001"
+    id: "track001",
+    uri: "spotify-track:456"
     },
 
     {
       name: "Take Me Back To Eden",
-      artist: "Slee Token",
+      artist: "Sleep Token",
       album: "The Summoning",
-      id: "Track002"
+      id: "Track002",
+      uri: "spotify-track:457"
     }
   ];
 
   const playlistName = 'My Favorite Songs';
   const [playlistTracks, setPlaylistTracks] = useState([]);
 
-
+  const trackURIs = playlistTracks.map(track => track.uri);
   const addTrack = (track) => {
     setPlaylistTracks(prevTracks => {
       if (prevTracks.some(existingTrack => existingTrack.id === track.id)){
@@ -44,7 +46,10 @@ function App() {
   });
   };
 
-
+  const savePlaylist = () => {
+    console.log(trackURIs);
+    setPlaylistTracks([]);
+  };
 
 
 
@@ -56,9 +61,16 @@ function App() {
         
         <div>
           <h1>Get started</h1>
+          
           <SearchBar />
-          <SearchResults tracks={searchResults} onAdd={addTrack} />
-          <Playlist playlistName={playlistName} playlistTracks={playlistTracks} onRemove={removeTrack}/>
+          
+          <SearchResults tracks={searchResults} 
+          onAdd={addTrack} />
+          
+          <Playlist playlistName={playlistName}
+          playlistTracks={playlistTracks} 
+          onRemove={removeTrack}
+          onSave={savePlaylist}/>
          
         </div>
         

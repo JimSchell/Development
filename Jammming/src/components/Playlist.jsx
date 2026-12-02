@@ -12,11 +12,11 @@ function Playlist(props) {
             type='text' 
             placeholder='Enter Playlist name' />
             
-            <h2>{name}</h2>
+            
             
             <Tracklist tracks={props.playlistTracks} onRemove={props.onRemove}/>
             
-            <button>Save</button>
+            <button onClick={props.onSave}>Save</button>
 
         </div>
     );
