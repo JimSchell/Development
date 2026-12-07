@@ -3,8 +3,14 @@ import { useState } from 'react';
 import SearchBar from './components/SearchBar';
 import SearchResults from './components/SearchResults'
 import Playlist from './components/Playlist'
+import spotify from './Spotify';
 
 function App() {
+
+  const token = spotify.getAccessToken();
+  const error = !token
+  ? 'Unable to connect to Spotify. Please try again.'
+  : '';
  
 
   const searchResults = [
@@ -71,6 +77,8 @@ function App() {
           playlistTracks={playlistTracks} 
           onRemove={removeTrack}
           onSave={savePlaylist}/>
+
+          {error && <p>{error}</p>}
          
         </div>
         
