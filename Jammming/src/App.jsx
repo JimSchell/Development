@@ -1,17 +1,31 @@
 import './App.css'
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import SearchBar from './components/SearchBar';
 import SearchResults from './components/SearchResults'
 import Playlist from './components/Playlist'
 import spotify from './Spotify';
+import { authorize, getAccessToken } from './spotifyAuth'; 
+
 
 function App() {
 
-  const token = spotify.getAccessToken();
-  const error = !token
-  ? 'Unable to connect to Spotify. Please try again.'
-  : '';
- 
+  const [token, setToken] = useState(null);
+  const [error, setError] = useState("");
+ useEffect (() => {
+  getAccessToken()
+
+  .then(token => {
+    const savedToken = token|| spotify.getAccessToken();
+
+    if (token) {
+      spotify.setAccessToken(token);
+    }
+
+    setToken(savedToken);
+    console.log("Spotify token available:", Boolean(savedToken));
+  })
+  .catch(() => setError("Spotify authentication failed."));
+ }, []);
 
   const searchResults = [
     {
@@ -52,9 +66,14 @@ function App() {
   });
   };
 
+  const updatePlaylistName = (name) => {
+    setPlaylistName(name);
+  };
+
   const savePlaylist = () => {
-    console.log(trackURIs);
-    setPlaylistTracks([]);
+    spotify.savePlaylist(playlistName, trackURIs).then(() => {
+      setPlaylistTracks([]);
+    });
   };
 
 
@@ -67,16 +86,19 @@ function App() {
         
         <div>
           <h1>Get started</h1>
+          {!token && <button onClick={authorize}>Connect to Spotify</button>}
           
           <SearchBar />
           
           <SearchResults tracks={searchResults} 
           onAdd={addTrack} />
           
-          <Playlist playlistName={playlistName}
+          <Playlist 
+          playlistName={playlistName}
           playlistTracks={playlistTracks} 
           onRemove={removeTrack}
-          onSave={savePlaylist}/>
+          onSave={savePlaylist}
+          onNameChange={updatePlaylistName}/>
 
           {error && <p>{error}</p>}
          

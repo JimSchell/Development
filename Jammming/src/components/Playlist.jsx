@@ -7,7 +7,11 @@ function Playlist(props) {
     return(
         <div>
         
-            <input onChange={(event) => setName(event.target.value)} 
+            <input 
+            onChange={(event) => {
+            setName(event.target.value);
+            props.onNameChange(event.target.value); 
+            }}
             value= {name} 
             type='text' 
             placeholder='Enter Playlist name' />
