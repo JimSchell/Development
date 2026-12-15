@@ -1,15 +1,24 @@
-
-
 function Track({track, onAdd, onRemove}) {
     return(
-        <div>
-            <h1>{track.artist}</h1>
-            <h2>{track.name}</h2>
-            <h2>{track.album}</h2>
-            {onAdd && <button onClick={() => onAdd(track)}>+</button>}
-            {onRemove && <button onClick={() => onRemove(track)}>-</button>}
+        <div className="track">
+            <div className="track-info">
+                <h3>{track.name}</h3>
+                <p>{track.artist}</p>
+                <p className="track-album">{track.album}</p>
+                </div>
 
+                <div className="track-actions">
+                    {onAdd && (
+                        <button onClick={() => onAdd(track)}>+</button>
+                    )}
+
+                    {onRemove && (
+                        <button onClick={() => onRemove(track)}>-</button>
+                    )}
+            
         </div>
+        </div>
+        
     );
 };
 

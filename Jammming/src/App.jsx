@@ -5,6 +5,7 @@ import SearchResults from './components/SearchResults'
 import Playlist from './components/Playlist'
 import spotify from './Spotify';
 import { authorize, getAccessToken } from './spotifyAuth'; 
+import Silhouette from './assets/Silhouette.png';
 
 
 function App() {
@@ -71,23 +72,51 @@ const search = (term) => {
   return (
     <>
       <section id="center">
-        
+         <img
+          src={Silhouette}
+          alt="Person listening to music with headphones"
+          className ="hero-silhouette"
+          />
         <div>
-          <h1>Get started</h1>
-          {!token && <button onClick={authorize}>Connect to Spotify</button>}
-          
+          <header className="app-header">
+  <div className="brand">
+    <span className="brand-icon">J</span>
+    <div>
+      <h1>Jammming</h1>
+      <p>Your music. Your mix.</p>
+    </div>
+  </div>
+
+  {!token && (
+    <button className="connect-button" onClick={authorize}>
+      Connect to Spotify
+    </button>
+  )}
+</header>
+         
+
           <SearchBar onSearch={search} />
           
-          <SearchResults tracks={searchResults} 
-          onAdd={addTrack} />
-          
-          <Playlist 
-          playlistName={playlistName}
-          playlistTracks={playlistTracks} 
-          onRemove={removeTrack}
-          onSave={savePlaylist}
-          onNameChange={updatePlaylistName}/>
+          <div className="music-container">
 
+            <div className="music-panel">
+              <SearchResults
+              tracks={searchResults}
+              onAdd={addTrack}
+              />
+            </div>
+
+
+          <div className="music-panel">
+            <Playlist
+            playlistName={playlistName}
+            playlistTracks={playlistTracks}
+            onRemove={removeTrack}
+            onSave={savePlaylist}
+            onNameChange={updatePlaylistName}
+            />
+          </div>
+          </div>
           {error && <p>{error}</p>}
          
         </div>
