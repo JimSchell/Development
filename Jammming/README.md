@@ -59,7 +59,7 @@ Personal portfolio project. Core search, playlist editing and Spotify playlist-s
 ## Screenshots
 
 ### Search Results
-![Jammming Search](./Jammming/public/jammming-search.png)
+![Jammming Search](./public/jammming-search.png)
 
 ### Playlist
-![Jammming Playlist](./Jammming/public/jammming-playlist.png)
+![Jammming Playlist](./public/jammming-playlist.png)
