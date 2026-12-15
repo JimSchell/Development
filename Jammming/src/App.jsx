@@ -27,26 +27,10 @@ function App() {
   .catch(() => setError("Spotify authentication failed."));
  }, []);
 
-  const searchResults = [
-    {
-    name: "Emergence",
-    artist: "Sleep Token",
-    album: "Even In Arcadia",
-    id: "track001",
-    uri: "spotify-track:456"
-    },
-
-    {
-      name: "Take Me Back To Eden",
-      artist: "Sleep Token",
-      album: "The Summoning",
-      id: "Track002",
-      uri: "spotify-track:457"
-    }
-  ];
-
-  const playlistName = 'My Favorite Songs';
+  
+  const [playlistName, setPlaylistName] = useState("My Favorite Songs");
   const [playlistTracks, setPlaylistTracks] = useState([]);
+  const [searchResults, setSearchResults] = useState([]);
 
   const trackURIs = playlistTracks.map(track => track.uri);
   const addTrack = (track) => {
@@ -76,7 +60,11 @@ function App() {
     });
   };
 
-
+const search = (term) => {
+  spotify.search(term).then(results => {
+    setSearchResults(results);
+  });
+};
 
 
 
@@ -88,7 +76,7 @@ function App() {
           <h1>Get started</h1>
           {!token && <button onClick={authorize}>Connect to Spotify</button>}
           
-          <SearchBar />
+          <SearchBar onSearch={search} />
           
           <SearchResults tracks={searchResults} 
           onAdd={addTrack} />

@@ -56,7 +56,7 @@ const spotify = {
         const accessToken = spotify.getAccessToken();
         return spotify.getUserId()
         .then(userId => {
-        const url = `https://api.spotify.com/v1/users/${userId}/playlists`;
+        const url = `https://api.spotify.com/v1/me/playlists`;
             return fetch(url, {
                 method:"POST",
                 headers: {
@@ -74,7 +74,7 @@ const spotify = {
         .then(response => response.json())
         .then(jsonResponse => {
             const playlistId = jsonResponse.id;
-            const trackUrl = `https://api.spotify.com/v1/playlists/${playlistId}/tracks`;
+            const trackUrl = `https://api.spotify.com/v1/playlists/${playlistId}/items`;
             return fetch(trackUrl, {
                 method: "POST",
                 headers: {

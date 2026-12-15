@@ -8,7 +8,7 @@ function Tracklist ({tracks, onAdd, onRemove}) {
                     <Track key={track.id} track={track} onAdd={onAdd} onRemove={onRemove} />
                 )
 
-            })};
+            })}
         </div>
     );
 };
