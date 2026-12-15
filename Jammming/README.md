@@ -55,3 +55,11 @@ Building Jammming gave me practical experience with React components, props and 
 ## Status
 
 Personal portfolio project. Core search, playlist editing and Spotify playlist-saving functionality have been implemented and tested during development.
+
+## Screenshots
+
+### Search Results
+![Jammming Search] (./public/jammming-search.png)
+
+### Playlist
+![Jammming Playlist] (./public/jammming-playlist.png)
