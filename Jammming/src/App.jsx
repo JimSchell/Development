@@ -62,8 +62,13 @@ function App() {
   };
 
 const search = (term) => {
+  
   spotify.search(term).then(results => {
     setSearchResults(results);
+  })
+  .catch(error => {
+    console.error("Search error:", error);
+    alert("Search failed: " + error.message);
   });
 };
 

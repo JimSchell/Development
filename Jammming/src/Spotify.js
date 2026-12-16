@@ -16,7 +16,7 @@ const spotify = {
 
     search(term) {
         const accessToken = spotify.getAccessToken();
-        const url = `https://api.spotify.com/v1/search?type=track&q=${term}`;
+        const url = `https://api.spotify.com/v1/search?type=track&q=${encodeURIComponent(term)}`;
         return fetch(url, {
             method: "GET",
             headers: {
