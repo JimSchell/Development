@@ -10,6 +10,7 @@
   background: #171717;
   color: #F4EFE8;
   font-family: Arial, sans-serif;
+  flex-direction: column;
 }
 
 /* Main content container */
@@ -109,21 +110,50 @@
 /* Responsive layout */
 @media (max-width: 768px) {
   #center {
-    padding: 30px 18px;
+    padding: 20px 12px;
+  }
+
+  #center > div {
+    width: 100%;
+    gap: 24px;
   }
 
   .app-header {
+    flex-direction: column;
     align-items: center;
     gap: 20px;
+    text-align: center;
+  }
+
+  .brand {
     flex-direction: column;
+    gap: 10px;
   }
 
   .music-container {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 20px;
+  }
+
+  .music-panel {
+    width: 100%;
+    padding: 18px;
+  }
+
+  .playlist {
+    width: 100%;
+    min-height: 400px;
+    padding: 18px;
   }
 
   #center .brand h1 {
-    font-size: 32px;
+    font-size: 30px;
+  }
+
+  .search-bar {
+    max-width: 100%;
   }
 }
 
@@ -432,4 +462,60 @@
   height: auto;
   margin-bottom: 20px;
   opacity: 0.9;
+}
+
+/* Mobile layout improvements */
+@media (max-width: 768px) {
+  #center {
+    width: 100%;
+    padding: 20px 12px;
+    overflow-x: hidden;
+  }
+
+  #center > div {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .app-header,
+  .brand {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .brand {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .music-container {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .music-panel {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .search-bar {
+    width: 100%;
+  }
+
+  .search-bar button {
+    padding: 0 18px;
+  }
+
+  .playlist {
+    width: 100%;
+    min-width: 0;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-silhouette {
+    width: 160px;
+    margin-bottom: 15px;
+  }
 }
